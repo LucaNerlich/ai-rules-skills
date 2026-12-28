@@ -20,6 +20,14 @@ ships its `SKILL.md` and everything under `references/`; a file left in an insta
 the repo no longer ships is stale, and a sync removes it. Command wrappers point at the copy
 installed in the same harness.
 
+Or install with the [skills CLI](https://github.com/vercel-labs/skills) (Node >= 22.20) from any project:
+
+```sh
+npx skills add LucaNerlich/ai-rules-skills                                      # pick skills + agents
+npx skills add LucaNerlich/ai-rules-skills --skill codebase-cleanup -a opencode # one skill, one agent
+npx skills add LucaNerlich/ai-rules-skills -g                                   # user-wide, all projects
+```
+
 ## Sweep — the problem pipeline
 
 One command runs the pipeline to **ready-to-merge** by default, with one gate and no phase handoffs. A review finding in the fix goes back onto that layer; only a genuine new bug becomes an issue — and gets fixed in its own file-disjoint stack:
